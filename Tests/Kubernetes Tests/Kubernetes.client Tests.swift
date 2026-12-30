@@ -13,9 +13,9 @@
     import Synchronization
     import Testing
 
-    @Suite struct `Kubernetes Client Tests` {}
+    @Suite struct `Kubernetes.client Tests` {}
 
-    extension `Kubernetes Client Tests` {
+    extension `Kubernetes.client Tests` {
         static let origin = IETF.RFC.`3986`.URI(unchecked: "https://cluster.example:6443")
 
         final class Asked: Sendable {
