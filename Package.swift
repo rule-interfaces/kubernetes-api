@@ -61,11 +61,6 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Kubernetes Types 2",
-            dependencies: [
-            ]
-        ),
-        .target(
             name: "Kubernetes Types",
             dependencies: [
                 .target(name: "Kubernetes Types 1"),
@@ -438,24 +433,24 @@ let package = Package(
             name: "Kubernetes HTTP Client",
             dependencies: [
                 .target(name: "Kubernetes"),
-                .product(name: "HTTP", package: "http"),
+                .product(name: "HTTP", package: "http", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Client Interface", package: "http-client", condition: .when(traits: ["HTTPClient"])),
-                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "IETF RFC 6750", package: "ietf-rfc-6750"),
-                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "IETF RFC 6750", package: "ietf-rfc-6750", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["HTTPClient"])),
             ]
         ),
         .target(
             name: "Kubernetes Test Support",
             dependencies: [
-                .target(name: "Kubernetes"),
+                .target(name: "Kubernetes")
             ]
         ),
         .executableTarget(
             name: "Kubernetes Generator",
             dependencies: [
-                .product(name: "OpenAPI Interface Command", package: "openapi", condition: .when(traits: ["Generator"])),
+                .product(name: "OpenAPI Interface Command", package: "openapi", condition: .when(traits: ["Generator"]))
             ]
         ),
         .testTarget(
