@@ -1,0 +1,15 @@
+public import HTTP
+public import HTTP_Router_Interface
+public import Interface
+
+extension KubernetesContracts2.Resource.V1 {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+    public struct Namespaces: Namespaces.Interface, Sendable {
+        public protocol Interface {
+            var resourceClaims: KubernetesContracts2.Resource.V1.Namespaces.ResourceClaims { get }
+            var resourceClaimTemplates: KubernetesContracts2.Resource.V1.Namespaces.ResourceClaimTemplates { get }
+        }
+    }
+}
+
+extension KubernetesContracts2.Resource.V1.Namespaces: HTTP.Interface {}

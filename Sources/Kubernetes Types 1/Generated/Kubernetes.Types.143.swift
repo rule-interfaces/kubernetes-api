@@ -1,0 +1,17 @@
+import Coder_Macros
+public import JSON
+public import JSON_Macros
+
+extension Kubernetes {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct CoreV1PodResourceClaimStatus: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        @Named("resourceClaimName")
+        public var resourceClaimName: String?
+
+        public init(name: String, resourceClaimName: String? = nil) {
+            self.name = name
+            self.resourceClaimName = resourceClaimName
+        }
+    }
+}

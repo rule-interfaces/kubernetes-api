@@ -1,0 +1,25 @@
+import Coder_Macros
+public import JSON
+public import JSON_Macros
+public import Kubernetes_Types_1
+
+extension Kubernetes {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct BatchV1CronJob: Hashable, Sendable, JSON.Coded {
+        public var spec: Kubernetes.BatchV1CronJobSpec
+        @Named("apiVersion")
+        public var apiVersion: String?
+        public var kind: String?
+        public var metadata: Kubernetes.MetaV1ObjectMeta?
+        public var status: Kubernetes.BatchV1CronJobStatus?
+
+        @inline(never)
+        public init(spec: Kubernetes.BatchV1CronJobSpec, apiVersion: String? = nil, kind: String? = nil, metadata: Kubernetes.MetaV1ObjectMeta? = nil, status: Kubernetes.BatchV1CronJobStatus? = nil) {
+            self.spec = spec
+            self.apiVersion = apiVersion
+            self.kind = kind
+            self.metadata = metadata
+            self.status = status
+        }
+    }
+}
