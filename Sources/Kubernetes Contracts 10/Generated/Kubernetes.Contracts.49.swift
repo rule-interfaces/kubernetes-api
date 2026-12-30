@@ -5,8 +5,9 @@ public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 import JSON
-public import Kubernetes_Contracts_1
-public import Kubernetes_Contracts_2
+import Kubernetes_Contracts_1
+import Kubernetes_Contracts_2
+public import Kubernetes_Types
 public import Kubernetes_Types_1
 
 extension KubernetesContracts10 {
