@@ -18,7 +18,7 @@
             }
             let access = try IETF.RFC.`6750`.Bearer(token: "invented")
             let origin = IETF.RFC.`3986`.URI(unchecked: "https://127.0.0.1:6443")
-            Self.record("Kubernetes.client(access:origin:over:)", expected: 14) {
+            Self.record("Kubernetes.client(access:origin:over:)", expected: 11) {
                 do throws(IETF.RFC.`9110`.Field.Error) {
                     Benchmark.consume(try Kubernetes.client(access: access, origin: origin, over: network))
                 } catch {}

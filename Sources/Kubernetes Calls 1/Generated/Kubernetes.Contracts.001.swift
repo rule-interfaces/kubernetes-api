@@ -1,9 +1,7 @@
 public import HTTP
 public import HTTP_Router_Interface
 public import Interface
-public import Kubernetes_Contracts_1
 public import Kubernetes_Contracts_10
-public import Kubernetes_Contracts_2
 public import Kubernetes_Contracts_3
 public import Kubernetes_Contracts_4
 public import Kubernetes_Contracts_5
