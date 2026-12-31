@@ -1,15 +1,13 @@
 # Notice
 
-`swagger.json` in this folder is a copy of `api/openapi-spec/swagger.json` in
-https://github.com/kubernetes/kubernetes at the tag `v1.38.0`, commit
-`bc998a1c03da86cbfa27d4904077a94ac827033f`, fetched on 30 December 2026. It is
-licensed under the Apache License 2.0, the text of which is in `LICENSE`,
-unchanged from that commit. The repository has no NOTICE file, so none is copied
-here.
+`swagger.json` in this folder is a copy of `api/openapi-spec/swagger.json` on the branch `release-1.38` of
+https://github.com/kubernetes/kubernetes. It is licensed under the Apache License 2.0, the text of which is in
+`LICENSE`, unchanged from that branch. The repository has no NOTICE file, so none is copied here.
 
-The file was not changed: it is byte-identical to the one at that commit.
+The weekly update (`.github/workflows/update.yml`) copies it again, from the address in `source.json`, so the history of the file says when its copy was made; the update stops when the licence text changes. The file is not changed by us. It follows Kubernetes 1.38: a newer minor release is not taken up by
+itself.
 `profile.json` states, in its `corrections`, what it gets wrong or leaves out.
-The sources are files of the same commit:
+The sources are files of the tag `v1.38.0`:
 
 - **Watches.** A list with `watch=true` answers a line of JSON for each change,
   a `WatchEvent`, and the calls below `watch` answer nothing else

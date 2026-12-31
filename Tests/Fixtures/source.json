@@ -1,0 +1,11 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/release-1.38/api/openapi-spec/swagger.json",
+    "file": "Tests/Fixtures/swagger.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/release-1.38/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]
