@@ -1,11 +1,11 @@
 # Notice
 
-`swagger.json` in this folder is a copy of `api/openapi-spec/swagger.json` on the branch `release-1.38` of
+`swagger.json` in this folder is a copy of `api/openapi-spec/swagger.json` at the tag of the newest stable release of
 https://github.com/kubernetes/kubernetes. It is licensed under the Apache License 2.0, the text of which is in
-`LICENSE`, unchanged from that branch. The repository has no NOTICE file, so none is copied here.
+`LICENSE`, unchanged from `LICENSE` there. The repository has no NOTICE file, so none is copied here.
 
-The weekly update (`.github/workflows/update.yml`) copies it again, from the address in `source.json`, so the history of the file says when its copy was made; the update stops when the licence text changes. The file is not changed by us. It follows Kubernetes 1.38: a newer minor release is not taken up by
-itself.
+The weekly update (`.github/workflows/update.yml`) copies it again, from the address in `source.json`, so the history of the file says when its copy was made; the update stops when the licence text changes. The file is not changed by us. `source.json` says where the newest
+release is named.
 `profile.json` states, in its `corrections`, what it gets wrong or leaves out.
 The sources are files of the tag `v1.38.0`:
 
