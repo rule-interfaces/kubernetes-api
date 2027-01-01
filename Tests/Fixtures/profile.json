@@ -1,5 +1,6 @@
 {
   "namespace": "Kubernetes",
+  "description": "Tests/Fixtures/swagger.json",
   "prefixes": {
     "io.k8s.api.": "",
     "io.k8s.apimachinery.pkg.api.resource.": "",
