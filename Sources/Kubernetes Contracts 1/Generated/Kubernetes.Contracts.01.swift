@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 import Form_IETF_RFC_4648
@@ -25,7 +26,7 @@ extension KubernetesContracts1.Core.V1.Namespaces {
             func watch(
                 namespace: String,
                 _ query: KubernetesContracts1.Core.V1.Namespaces.ConfigMaps.Request.ListQuery
-            ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
+            ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
             func list(namespace: String, _ query: KubernetesContracts1.Core.V1.Namespaces.ConfigMaps.Request.ListQuery) async throws(Kubernetes.Failure) -> Kubernetes.CoreV1ConfigMapList
             func create(
                 namespace: String,

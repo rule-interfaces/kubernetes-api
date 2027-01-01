@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -22,7 +23,7 @@ extension KubernetesContracts6.FlowcontrolApiserver.V1 {
             var status: KubernetesContracts6.FlowcontrolApiserver.V1.FlowSchemas.Status { get }
             func watch(
                 _ query: KubernetesContracts6.FlowcontrolApiserver.V1.FlowSchemas.Request.ListQuery
-            ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
+            ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
             func list(_ query: KubernetesContracts6.FlowcontrolApiserver.V1.FlowSchemas.Request.ListQuery) async throws(Kubernetes.Failure) -> Kubernetes.FlowcontrolV1FlowSchemaList
             func create(
                 _ query: KubernetesContracts6.FlowcontrolApiserver.V1.FlowSchemas.Request.CreateQuery,

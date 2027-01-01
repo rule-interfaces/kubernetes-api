@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -22,7 +23,7 @@ extension KubernetesContracts2.Resource.V1alpha3 {
             var status: KubernetesContracts2.Resource.V1alpha3.DeviceTaintRules.Status { get }
             func watch(
                 _ query: KubernetesContracts2.Resource.V1alpha3.DeviceTaintRules.Request.ListQuery
-            ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
+            ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
             func list(_ query: KubernetesContracts2.Resource.V1alpha3.DeviceTaintRules.Request.ListQuery) async throws(Kubernetes.Failure) -> Kubernetes.ResourceV1alpha3DeviceTaintRuleList
             func create(
                 _ query: KubernetesContracts2.Resource.V1alpha3.DeviceTaintRules.Request.CreateQuery,

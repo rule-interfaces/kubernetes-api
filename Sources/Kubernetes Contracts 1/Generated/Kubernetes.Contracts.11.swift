@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Byte
 import Coder_Macros
 public import Form
@@ -20,7 +21,7 @@ extension KubernetesContracts1.Core.V1.Namespaces.Pods {
                 namespace: String,
                 name: String,
                 _ query: KubernetesContracts1.Core.V1.Namespaces.Pods.Log.Request.GetQuery
-            ) async throws(Kubernetes.Failure) -> HTTP.Stream<[Byte], Kubernetes.Failure>
+            ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<[Byte], Kubernetes.Failure>
         }
     }
 }

@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -21,7 +22,7 @@ extension KubernetesContracts10.Core.V1 {
         public protocol Interface {
             var proxy: KubernetesContracts10.Core.V1.Nodes.Proxy { get }
             var status: KubernetesContracts10.Core.V1.Nodes.Status { get }
-            func watch(_ query: KubernetesContracts10.Core.V1.Nodes.Request.ListQuery) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
+            func watch(_ query: KubernetesContracts10.Core.V1.Nodes.Request.ListQuery) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
             func list(_ query: KubernetesContracts10.Core.V1.Nodes.Request.ListQuery) async throws(Kubernetes.Failure) -> Kubernetes.CoreV1NodeList
             func create(
                 _ query: KubernetesContracts10.Core.V1.Nodes.Request.CreateQuery,

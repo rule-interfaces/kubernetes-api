@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Stream
+public import Async_Sequence
 public import Kubernetes_Calls_1
 import Kubernetes_Contracts_10
 import Kubernetes_Contracts_2
@@ -32,7 +31,7 @@ extension Kubernetes.Path.Resource.V1.Watch.Namespace.ResourceClaim {
         shardSelector: String? = nil,
         timeoutSeconds: Int64? = nil,
         watch: Bool? = nil
-    ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
+    ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
         try await self.contract.resource.v1.watch.namespaces.resourceClaims.get(
             namespace: self.namespace,
             name: self.name,

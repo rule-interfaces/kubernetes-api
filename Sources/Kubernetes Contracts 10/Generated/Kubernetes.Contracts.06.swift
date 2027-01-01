@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -34,7 +35,7 @@ extension KubernetesContracts10.Core.V1 {
             var services: KubernetesContracts2.Core.V1.Namespaces.Services { get }
             var finalize: KubernetesContracts2.Core.V1.Namespaces.Finalize { get }
             var status: KubernetesContracts2.Core.V1.Namespaces.Status { get }
-            func watch(_ query: KubernetesContracts10.Core.V1.Namespaces.Request.ListQuery) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
+            func watch(_ query: KubernetesContracts10.Core.V1.Namespaces.Request.ListQuery) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
             func list(_ query: KubernetesContracts10.Core.V1.Namespaces.Request.ListQuery) async throws(Kubernetes.Failure) -> Kubernetes.CoreV1NamespaceList
             func create(
                 _ query: KubernetesContracts10.Core.V1.Namespaces.Request.CreateQuery,

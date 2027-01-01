@@ -1,6 +1,6 @@
+public import Async_Sequence
 public import HTTP
 public import HTTP_Router_Reply
-public import HTTP_Router_Stream
 public import Kubernetes_Calls_1
 import Kubernetes_Contracts_7
 public import Kubernetes_Types_1
@@ -58,7 +58,7 @@ extension Kubernetes.Path.Networking.V1.ServiceCidrs {
         sendInitialEvents: Bool? = nil,
         shardSelector: String? = nil,
         timeoutSeconds: Int64? = nil
-    ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
+    ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
         try await self.contract.networking.v1.serviceCidrs.watch(
             KubernetesContracts7.Networking.V1.ServiceCidrs.Request.ListQuery(
                 pretty: pretty,

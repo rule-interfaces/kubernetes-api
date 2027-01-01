@@ -21,6 +21,7 @@ let package = Package(
         .trait(name: "Generator", description: "Kubernetes Generator: writes the Generated folders from the pinned description"),
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/async-sequence", branch: "main"),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros", "Syntax"]),
         .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["IETF_RFC_3339", "IETF_RFC_4648", "Macros"]),
@@ -82,6 +83,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Kubernetes Types"),
                 .target(name: "Kubernetes Types 1"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
@@ -111,6 +113,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Kubernetes Types"),
                 .target(name: "Kubernetes Types 1"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
@@ -133,6 +136,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Kubernetes Types"),
                 .target(name: "Kubernetes Types 1"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
                 .product(name: "Form Macros", package: "form"),
@@ -154,6 +158,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Kubernetes Types"),
                 .target(name: "Kubernetes Types 1"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
                 .product(name: "Form Macros", package: "form"),
@@ -175,6 +180,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Kubernetes Types"),
                 .target(name: "Kubernetes Types 1"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
                 .product(name: "Form Macros", package: "form"),
@@ -196,6 +202,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Kubernetes Types"),
                 .target(name: "Kubernetes Types 1"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
@@ -221,6 +228,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Kubernetes Types"),
                 .target(name: "Kubernetes Types 1"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
                 .product(name: "Form Macros", package: "form"),
@@ -242,6 +250,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Kubernetes Types"),
                 .target(name: "Kubernetes Types 1"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
                 .product(name: "Form Macros", package: "form"),
@@ -263,6 +272,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Kubernetes Types"),
                 .target(name: "Kubernetes Types 1"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
@@ -288,6 +298,7 @@ let package = Package(
                 .target(name: "Kubernetes Contracts 3"),
                 .target(name: "Kubernetes Types"),
                 .target(name: "Kubernetes Types 1"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
@@ -320,13 +331,13 @@ let package = Package(
                 .target(name: "Kubernetes Contracts 10"),
                 .target(name: "Kubernetes Types"),
                 .target(name: "Kubernetes Types 1"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
                 .product(name: "HTTP Router Reply", package: "http-router"),
-                .product(name: "HTTP Router Stream", package: "http-router"),
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "Interface", package: "interface"),
@@ -341,10 +352,10 @@ let package = Package(
                 .target(name: "Kubernetes Contracts 4"),
                 .target(name: "Kubernetes Contracts 5"),
                 .target(name: "Kubernetes Types 1"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Reply", package: "http-router"),
-                .product(name: "HTTP Router Stream", package: "http-router"),
                 .product(name: "JSON", package: "json"),
             ]
         ),
@@ -357,11 +368,11 @@ let package = Package(
                 .target(name: "Kubernetes Contracts 6"),
                 .target(name: "Kubernetes Contracts 7"),
                 .target(name: "Kubernetes Types 1"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Reply", package: "http-router"),
-                .product(name: "HTTP Router Stream", package: "http-router"),
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
                 .product(name: "JSON", package: "json"),
             ]
@@ -377,10 +388,10 @@ let package = Package(
                 .target(name: "Kubernetes Contracts 8"),
                 .target(name: "Kubernetes Contracts 10"),
                 .target(name: "Kubernetes Types 1"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Reply", package: "http-router"),
-                .product(name: "HTTP Router Stream", package: "http-router"),
             ]
         ),
         .target(
@@ -393,10 +404,10 @@ let package = Package(
                 .target(name: "Kubernetes Contracts 9"),
                 .target(name: "Kubernetes Contracts 10"),
                 .target(name: "Kubernetes Types 1"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Reply", package: "http-router"),
-                .product(name: "HTTP Router Stream", package: "http-router"),
             ]
         ),
         .target(

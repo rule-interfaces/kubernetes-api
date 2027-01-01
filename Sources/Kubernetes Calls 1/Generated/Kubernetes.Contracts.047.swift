@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Stream
+public import Async_Sequence
 import Kubernetes_Contracts_10
 public import Kubernetes_Types
 public import Kubernetes_Types_1
@@ -30,7 +29,7 @@ extension Kubernetes.Path.Core.V1.Watch.Namespace.ResourceQuotas {
         shardSelector: String? = nil,
         timeoutSeconds: Int64? = nil,
         watch: Bool? = nil
-    ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
+    ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
         try await self.contract.core.v1.watch.namespaces.resourceQuotas.get(
             namespace: self.namespace,
             KubernetesContracts10.Core.V1.Watch.Namespaces.ResourceQuotas.Request.GetNamespaceQuery(

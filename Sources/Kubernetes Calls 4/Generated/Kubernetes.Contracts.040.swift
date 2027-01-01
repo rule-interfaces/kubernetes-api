@@ -1,6 +1,6 @@
+public import Async_Sequence
 public import HTTP
 public import HTTP_Router_Reply
-public import HTTP_Router_Stream
 public import Kubernetes_Calls_1
 import Kubernetes_Contracts_7
 public import Kubernetes_Types_1
@@ -58,7 +58,7 @@ extension Kubernetes.Path.Node.V1.RuntimeClasses {
         sendInitialEvents: Bool? = nil,
         shardSelector: String? = nil,
         timeoutSeconds: Int64? = nil
-    ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
+    ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
         try await self.contract.node.v1.runtimeClasses.watch(
             KubernetesContracts7.Node.V1.RuntimeClasses.Request.ListQuery(
                 pretty: pretty,

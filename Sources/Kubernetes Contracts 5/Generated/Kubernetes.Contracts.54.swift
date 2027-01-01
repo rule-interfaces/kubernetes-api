@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -20,7 +21,7 @@ extension KubernetesContracts5.Certificates.V1beta1 {
         public protocol Interface {
             func watch(
                 _ query: KubernetesContracts5.Certificates.V1beta1.PodCertificateRequests.Request.ListQuery
-            ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
+            ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
             func list(
                 _ query: KubernetesContracts5.Certificates.V1beta1.PodCertificateRequests.Request.ListQuery
             ) async throws(Kubernetes.Failure) -> Kubernetes.CertificatesV1beta1PodCertificateRequestList

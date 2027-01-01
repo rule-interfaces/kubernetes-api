@@ -1,6 +1,6 @@
+public import Async_Sequence
 public import HTTP
 public import HTTP_Router_Reply
-public import HTTP_Router_Stream
 public import JSON
 public import Kubernetes_Calls_1
 import Kubernetes_Contracts_6
@@ -59,7 +59,7 @@ extension Kubernetes.Path.InternalApiserver.V1alpha1.StorageVersions {
         sendInitialEvents: Bool? = nil,
         shardSelector: String? = nil,
         timeoutSeconds: Int64? = nil
-    ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
+    ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
         try await self.contract.internalApiserver.v1alpha1.storageVersions.watch(
             KubernetesContracts6.InternalApiserver.V1alpha1.StorageVersions.Request.ListQuery(
                 pretty: pretty,

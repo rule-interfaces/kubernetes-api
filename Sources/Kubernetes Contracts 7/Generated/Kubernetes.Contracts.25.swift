@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -20,7 +21,9 @@ extension KubernetesContracts7.Networking.V1 {
     public struct ServiceCidrs: ServiceCidrs.Interface, Sendable {
         public protocol Interface {
             var status: KubernetesContracts7.Networking.V1.ServiceCidrs.Status { get }
-            func watch(_ query: KubernetesContracts7.Networking.V1.ServiceCidrs.Request.ListQuery) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
+            func watch(
+                _ query: KubernetesContracts7.Networking.V1.ServiceCidrs.Request.ListQuery
+            ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
             func list(_ query: KubernetesContracts7.Networking.V1.ServiceCidrs.Request.ListQuery) async throws(Kubernetes.Failure) -> Kubernetes.NetworkingV1ServiceCIDRList
             func create(
                 _ query: KubernetesContracts7.Networking.V1.ServiceCidrs.Request.CreateQuery,

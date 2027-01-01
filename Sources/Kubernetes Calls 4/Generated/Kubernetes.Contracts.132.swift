@@ -1,6 +1,6 @@
+public import Async_Sequence
 public import HTTP
 public import HTTP_Router_Reply
-public import HTTP_Router_Stream
 public import Kubernetes_Calls_1
 import Kubernetes_Contracts_10
 import Kubernetes_Contracts_3
@@ -59,7 +59,7 @@ extension Kubernetes.Path.Resource.V1beta2.DeviceClasses {
         sendInitialEvents: Bool? = nil,
         shardSelector: String? = nil,
         timeoutSeconds: Int64? = nil
-    ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
+    ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
         try await self.contract.resource.v1beta2.deviceClasses.watch(
             KubernetesContracts3.Resource.V1beta2.DeviceClasses.Request.ListQuery(
                 pretty: pretty,

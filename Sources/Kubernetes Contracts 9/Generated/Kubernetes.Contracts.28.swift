@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -22,7 +23,7 @@ extension KubernetesContracts9.Storagemigration.V1beta1 {
             var status: KubernetesContracts9.Storagemigration.V1beta1.StorageVersionMigrations.Status { get }
             func watch(
                 _ query: KubernetesContracts9.Storagemigration.V1beta1.StorageVersionMigrations.Request.ListQuery
-            ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
+            ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
             func list(
                 _ query: KubernetesContracts9.Storagemigration.V1beta1.StorageVersionMigrations.Request.ListQuery
             ) async throws(Kubernetes.Failure) -> Kubernetes.StoragemigrationV1beta1StorageVersionMigrationList

@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -19,12 +20,12 @@ extension KubernetesContracts6.Coordination.V1beta1.Watch.Namespaces {
             func get(
                 namespace: String,
                 _ query: KubernetesContracts6.Coordination.V1beta1.Watch.Namespaces.LeaseCandidates.Request.GetNamespaceQuery
-            ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
+            ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
             func get(
                 namespace: String,
                 name: String,
                 _ query: KubernetesContracts6.Coordination.V1beta1.Watch.Namespaces.LeaseCandidates.Request.GetNamespaceNameQuery
-            ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
+            ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
         }
     }
 }

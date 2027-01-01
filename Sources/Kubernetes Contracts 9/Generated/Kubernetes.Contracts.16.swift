@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -16,11 +17,13 @@ extension KubernetesContracts9.Storage.V1.Watch {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct StorageClasses: StorageClasses.Interface, Sendable {
         public protocol Interface {
-            func get(_ query: KubernetesContracts9.Storage.V1.Watch.StorageClasses.Request.GetQuery) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
+            func get(
+                _ query: KubernetesContracts9.Storage.V1.Watch.StorageClasses.Request.GetQuery
+            ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
             func get(
                 name: String,
                 _ query: KubernetesContracts9.Storage.V1.Watch.StorageClasses.Request.GetNameQuery
-            ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
+            ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
         }
     }
 }

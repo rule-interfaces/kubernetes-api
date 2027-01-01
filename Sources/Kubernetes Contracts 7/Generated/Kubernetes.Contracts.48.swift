@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -18,7 +19,7 @@ extension KubernetesContracts7.Policy.V1.Watch {
         public protocol Interface {
             func get(
                 _ query: KubernetesContracts7.Policy.V1.Watch.PodDisruptionBudgets.Request.GetQuery
-            ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
+            ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
         }
     }
 }

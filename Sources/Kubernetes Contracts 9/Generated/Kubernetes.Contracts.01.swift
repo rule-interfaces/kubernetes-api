@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -19,7 +20,9 @@ extension KubernetesContracts9.Storage.V1 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct CsiDrivers: CsiDrivers.Interface, Sendable {
         public protocol Interface {
-            func watch(_ query: KubernetesContracts9.Storage.V1.CsiDrivers.Request.ListQuery) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
+            func watch(
+                _ query: KubernetesContracts9.Storage.V1.CsiDrivers.Request.ListQuery
+            ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
             func list(_ query: KubernetesContracts9.Storage.V1.CsiDrivers.Request.ListQuery) async throws(Kubernetes.Failure) -> Kubernetes.StorageV1CSIDriverList
             func create(
                 _ query: KubernetesContracts9.Storage.V1.CsiDrivers.Request.CreateQuery,

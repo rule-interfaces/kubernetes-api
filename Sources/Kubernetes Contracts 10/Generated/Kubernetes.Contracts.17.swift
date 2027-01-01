@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -18,7 +19,7 @@ extension KubernetesContracts10.Core.V1 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Secrets: Secrets.Interface, Sendable {
         public protocol Interface {
-            func watch(_ query: KubernetesContracts10.Core.V1.Secrets.Request.ListQuery) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
+            func watch(_ query: KubernetesContracts10.Core.V1.Secrets.Request.ListQuery) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
             func list(_ query: KubernetesContracts10.Core.V1.Secrets.Request.ListQuery) async throws(Kubernetes.Failure) -> Kubernetes.CoreV1SecretList
         }
     }

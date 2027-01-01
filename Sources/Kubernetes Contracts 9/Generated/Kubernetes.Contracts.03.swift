@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -20,7 +21,7 @@ extension KubernetesContracts9.Storage.V1 {
     public struct CsiNodes: CsiNodes.Interface, Sendable {
         public protocol Interface {
             var status: KubernetesContracts9.Storage.V1.CsiNodes.Status { get }
-            func watch(_ query: KubernetesContracts9.Storage.V1.CsiNodes.Request.ListQuery) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
+            func watch(_ query: KubernetesContracts9.Storage.V1.CsiNodes.Request.ListQuery) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
             func list(_ query: KubernetesContracts9.Storage.V1.CsiNodes.Request.ListQuery) async throws(Kubernetes.Failure) -> Kubernetes.StorageV1CSINodeList
             func create(
                 _ query: KubernetesContracts9.Storage.V1.CsiNodes.Request.CreateQuery,

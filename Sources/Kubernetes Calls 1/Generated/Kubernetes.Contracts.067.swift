@@ -1,6 +1,6 @@
+public import Async_Sequence
 public import HTTP
 public import HTTP_Router_Reply
-public import HTTP_Router_Stream
 public import IETF_RFC_4648
 import Kubernetes_Contracts_1
 import Kubernetes_Contracts_10
@@ -62,7 +62,7 @@ extension Kubernetes.Path.Core.V1.Namespace.ConfigMaps {
         sendInitialEvents: Bool? = nil,
         shardSelector: String? = nil,
         timeoutSeconds: Int64? = nil
-    ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
+    ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
         try await self.contract.core.v1.namespaces.configMaps.watch(
             namespace: self.namespace,
             KubernetesContracts1.Core.V1.Namespaces.ConfigMaps.Request.ListQuery(

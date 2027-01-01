@@ -1,6 +1,5 @@
+public import Async_Sequence
 public import Byte
-public import HTTP
-public import HTTP_Router_Stream
 import Kubernetes_Contracts_1
 import Kubernetes_Contracts_10
 public import Kubernetes_Types
@@ -29,7 +28,7 @@ extension Kubernetes.Path.Core.V1.Namespace.Pod.Log {
         stream: String? = nil,
         tailLines: Int64? = nil,
         timestamps: Bool? = nil
-    ) async throws(Kubernetes.Failure) -> HTTP.Stream<[Byte], Kubernetes.Failure> {
+    ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<[Byte], Kubernetes.Failure> {
         try await self.contract.core.v1.namespaces.pods.log.get(
             namespace: self.namespace,
             name: self.name,

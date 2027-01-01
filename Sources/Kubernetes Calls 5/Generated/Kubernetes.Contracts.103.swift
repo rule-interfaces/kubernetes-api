@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Stream
+public import Async_Sequence
 public import Kubernetes_Calls_1
 import Kubernetes_Contracts_9
 public import Kubernetes_Types_1
@@ -30,7 +29,7 @@ extension Kubernetes.Path.Storage.V1.Watch.CsiDriver {
         shardSelector: String? = nil,
         timeoutSeconds: Int64? = nil,
         watch: Bool? = nil
-    ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
+    ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
         try await self.contract.storage.v1.watch.csiDrivers.get(
             name: self.name,
             KubernetesContracts9.Storage.V1.Watch.CsiDrivers.Request.GetNameQuery(

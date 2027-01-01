@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -20,7 +21,9 @@ extension KubernetesContracts10.Core.V1 {
     public struct PersistentVolumes: PersistentVolumes.Interface, Sendable {
         public protocol Interface {
             var status: KubernetesContracts10.Core.V1.PersistentVolumes.Status { get }
-            func watch(_ query: KubernetesContracts10.Core.V1.PersistentVolumes.Request.ListQuery) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
+            func watch(
+                _ query: KubernetesContracts10.Core.V1.PersistentVolumes.Request.ListQuery
+            ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
             func list(_ query: KubernetesContracts10.Core.V1.PersistentVolumes.Request.ListQuery) async throws(Kubernetes.Failure) -> Kubernetes.CoreV1PersistentVolumeList
             func create(
                 _ query: KubernetesContracts10.Core.V1.PersistentVolumes.Request.CreateQuery,

@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Stream
+public import Async_Sequence
 import Kubernetes_Contracts_10
 public import Kubernetes_Types
 public import Kubernetes_Types_1
@@ -57,7 +56,7 @@ extension Kubernetes.Path.Core.V1.ResourceQuotas {
         sendInitialEvents: Bool? = nil,
         shardSelector: String? = nil,
         timeoutSeconds: Int64? = nil
-    ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
+    ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
         try await self.contract.core.v1.resourceQuotas.watch(
             KubernetesContracts10.Core.V1.ResourceQuotas.Request.ListQuery(
                 allowWatchBookmarks: allowWatchBookmarks,

@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -20,7 +21,9 @@ extension KubernetesContracts4.Apiregistration.V1 {
     public struct ApiServices: ApiServices.Interface, Sendable {
         public protocol Interface {
             var status: KubernetesContracts4.Apiregistration.V1.ApiServices.Status { get }
-            func watch(_ query: KubernetesContracts4.Apiregistration.V1.ApiServices.Request.ListQuery) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
+            func watch(
+                _ query: KubernetesContracts4.Apiregistration.V1.ApiServices.Request.ListQuery
+            ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
             func list(_ query: KubernetesContracts4.Apiregistration.V1.ApiServices.Request.ListQuery) async throws(Kubernetes.Failure) -> Kubernetes.ApiregistrationV1APIServiceList
             func create(
                 _ query: KubernetesContracts4.Apiregistration.V1.ApiServices.Request.CreateQuery,

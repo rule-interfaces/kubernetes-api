@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -22,7 +23,7 @@ extension KubernetesContracts6.InternalApiserver.V1alpha1 {
             var status: KubernetesContracts6.InternalApiserver.V1alpha1.StorageVersions.Status { get }
             func watch(
                 _ query: KubernetesContracts6.InternalApiserver.V1alpha1.StorageVersions.Request.ListQuery
-            ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
+            ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
             func list(
                 _ query: KubernetesContracts6.InternalApiserver.V1alpha1.StorageVersions.Request.ListQuery
             ) async throws(Kubernetes.Failure) -> Kubernetes.ApiserverinternalV1alpha1StorageVersionList

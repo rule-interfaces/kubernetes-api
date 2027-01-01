@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -28,11 +29,13 @@ extension KubernetesContracts10.Core.V1.Watch {
             var secrets: KubernetesContracts10.Core.V1.Watch.Namespaces.Secrets { get }
             var serviceAccounts: KubernetesContracts10.Core.V1.Watch.Namespaces.ServiceAccounts { get }
             var services: KubernetesContracts10.Core.V1.Watch.Namespaces.Services { get }
-            func get(_ query: KubernetesContracts10.Core.V1.Watch.Namespaces.Request.GetQuery) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
+            func get(
+                _ query: KubernetesContracts10.Core.V1.Watch.Namespaces.Request.GetQuery
+            ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
             func get(
                 namespace: String,
                 _ query: KubernetesContracts10.Core.V1.Watch.Namespaces.Request.GetNamespaceQuery
-            ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
+            ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
         }
     }
 }

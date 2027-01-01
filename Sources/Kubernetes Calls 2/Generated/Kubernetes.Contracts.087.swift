@@ -1,6 +1,6 @@
+public import Async_Sequence
 public import HTTP
 public import HTTP_Router_Reply
-public import HTTP_Router_Stream
 public import JSON
 public import Kubernetes_Calls_1
 import Kubernetes_Contracts_4
@@ -61,7 +61,7 @@ extension Kubernetes.Path.Apps.V1.Namespace.ControllerRevisions {
         sendInitialEvents: Bool? = nil,
         shardSelector: String? = nil,
         timeoutSeconds: Int64? = nil
-    ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
+    ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
         try await self.contract.apps.v1.namespaces.controllerRevisions.watch(
             namespace: self.namespace,
             KubernetesContracts4.Apps.V1.Namespaces.ControllerRevisions.Request.ListQuery(

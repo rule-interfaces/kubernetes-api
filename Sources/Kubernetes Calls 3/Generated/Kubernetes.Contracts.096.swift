@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Stream
+public import Async_Sequence
 public import Kubernetes_Calls_1
 import Kubernetes_Contracts_6
 public import Kubernetes_Types_1
@@ -31,7 +30,7 @@ extension Kubernetes.Path.Coordination.V1beta1.Watch.Namespace.LeaseCandidate {
         shardSelector: String? = nil,
         timeoutSeconds: Int64? = nil,
         watch: Bool? = nil
-    ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
+    ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
         try await self.contract.coordination.v1beta1.watch.namespaces.leaseCandidates.get(
             namespace: self.namespace,
             name: self.name,

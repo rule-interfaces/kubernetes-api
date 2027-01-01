@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Stream
+public import Async_Sequence
 public import Kubernetes_Calls_1
 import Kubernetes_Contracts_5
 public import Kubernetes_Types_1
@@ -57,7 +56,7 @@ extension Kubernetes.Path.Autoscaling.V2.HorizontalPodAutoscalers {
         sendInitialEvents: Bool? = nil,
         shardSelector: String? = nil,
         timeoutSeconds: Int64? = nil
-    ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
+    ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
         try await self.contract.autoscaling.v2.horizontalPodAutoscalers.watch(
             KubernetesContracts5.Autoscaling.V2.HorizontalPodAutoscalers.Request.ListQuery(
                 allowWatchBookmarks: allowWatchBookmarks,

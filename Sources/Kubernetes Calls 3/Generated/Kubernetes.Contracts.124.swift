@@ -1,7 +1,7 @@
+public import Async_Sequence
 public import Coder
 public import HTTP
 public import HTTP_Router_Reply
-public import HTTP_Router_Stream
 public import IETF_RFC_3339
 public import Kubernetes_Calls_1
 import Kubernetes_Contracts_6
@@ -62,7 +62,7 @@ extension Kubernetes.Path.Events.V1.Namespace.Events {
         sendInitialEvents: Bool? = nil,
         shardSelector: String? = nil,
         timeoutSeconds: Int64? = nil
-    ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
+    ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure> {
         try await self.contract.events.v1.namespaces.events.watch(
             namespace: self.namespace,
             KubernetesContracts6.Events.V1.Namespaces.Events.Request.ListQuery(

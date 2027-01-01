@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -18,7 +19,7 @@ extension KubernetesContracts8.Scheduling.V1alpha3.Watch {
         public protocol Interface {
             func get(
                 _ query: KubernetesContracts8.Scheduling.V1alpha3.Watch.PodGroups.Request.GetQuery
-            ) async throws(Kubernetes.Failure) -> HTTP.Stream<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
+            ) async throws(Kubernetes.Failure) -> Async.Sequence.Witness<Kubernetes.MetaV1WatchEvent, Kubernetes.Failure>
         }
     }
 }
