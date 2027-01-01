@@ -40,13 +40,13 @@ extension Kubernetes.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Kubernetes.MetaV1Status.coder.serialize(explanation, into: &text)
+            text = try Kubernetes.MetaV1Status.coder.serialize(explanation)
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
