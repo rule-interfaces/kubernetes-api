@@ -10,7 +10,7 @@ extension `Kubernetes.Failure.Refusal Tests` {
     static func answering(_ status: HTTP.Status, _ body: String) -> Kubernetes.Path {
         Kubernetes.Path(
             Kubernetes.API(sending: { _ in
-                HTTP.Router.Response(status: status, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+                HTTP.Router.Response(status: status, headers: [], content: [Byte](utf8: body))
             })
         )
     }

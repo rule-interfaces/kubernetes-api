@@ -30,7 +30,7 @@
         static func cluster(_ asked: Asked, answering body: String, status: HTTP.Status = .ok) throws -> Kubernetes.Path {
             let network = HTTP.Client.answered { request in
                 asked.note(request)
-                return HTTP.Router.Response(status: status, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: status, headers: [], content: [Byte](utf8: body))
             }
             let client = try Kubernetes.client(access: .init(token: "invented"), origin: Self.origin, over: network)
             return Kubernetes.Path(Kubernetes.API(over: client))
@@ -42,7 +42,7 @@
                     asked.note(request)
                     return IETF.RFC.`9110`.Message.Response(
                         status: .ok,
-                        content: HTTP.Client.Body(chunks: chunks.map { $0.utf8.map(Byte.init(bitPattern:)) })
+                        content: HTTP.Client.Body(chunks: chunks.map { [Byte](bitPatterns: $0.utf8) })
                     )
                 }
             )
@@ -51,7 +51,7 @@
         }
 
         static func text(_ request: HTTP.Router.Request) -> String {
-            String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+            String(decoding: request.content ?? [], as: UTF8.self)
         }
 
         @Test
@@ -93,7 +93,7 @@
             let asked = Asked()
             let body = #"{"spec":{"replicas":3}}"#
             _ = try await Self.cluster(asked, answering: `Kubernetes.Reply Tests`.deployment).apps.v1.namespace("shop").deployment("web")
-                .patch(.init(fieldManager: "tests", force: true), .init(body.utf8.map(Byte.init(bitPattern:)), as: .init(type)))
+                .patch(.init(fieldManager: "tests", force: true), .init([Byte](utf8: body), as: .init(type)))
 
             let request = try #require(asked.all.first)
             #expect(request.method == .patch)
@@ -174,7 +174,7 @@
             let asked = Asked()
             let network = HTTP.Client.answered { request in
                 asked.note(request)
-                return HTTP.Router.Response(status: .ok, headers: [], content: #"{"items":[]}"#.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"items":[]}"#))
             }
             let client = try Kubernetes.client(origin: Self.origin, over: network)
             _ = try await Kubernetes.Path(Kubernetes.API(over: client)).core.v1.nodes.list()

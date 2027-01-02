@@ -12,7 +12,7 @@ extension `Kubernetes.Reply Tests` {
     static func answering(_ body: String, status: HTTP.Status = .ok) -> Kubernetes.Path {
         Kubernetes.Path(
             Kubernetes.API(sending: { _ in
-                HTTP.Router.Response(status: status, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+                HTTP.Router.Response(status: status, headers: [], content: [Byte](utf8: body))
             })
         )
     }
@@ -79,15 +79,15 @@ extension `Kubernetes.Reply Tests` {
         let secret = try await Self.answering(#"{"kind":"Secret","metadata":{"name":"s"},"data":{"password":"aW52ZW50ZWQ="}}"#)
             .core.v1.namespace("shop").secret("s").get()
         let password = try #require(secret.data?["password"])
-        #expect(String(decoding: password.bytes.map(\.bitPattern), as: UTF8.self) == "invented")
+        #expect(String(decoding: password.bytes, as: UTF8.self) == "invented")
         #expect(String(reflecting: secret).contains("hidden"))
     }
 
     @Test
     func `a proxied server answers with a success and a body of its own`() async throws {
         let bytes = try await Self.answering("made", status: .created).core.v1.namespace("shop").service("web:80").proxy("orders/7")
-            .post(.init(), .init("{}".utf8.map(Byte.init(bitPattern:)), as: .json))
-        #expect(String(decoding: bytes.map(\.bitPattern), as: UTF8.self) == "made")
+            .post(.init(), .init([Byte](utf8: "{}"), as: .json))
+        #expect(String(decoding: bytes, as: UTF8.self) == "made")
     }
 
     @Test
